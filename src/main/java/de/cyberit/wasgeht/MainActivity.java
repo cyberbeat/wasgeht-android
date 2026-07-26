@@ -2,19 +2,18 @@ package de.cyberit.wasgeht;
 
 import android.Manifest;
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+
+import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.KeyEvent;
-import android.view.View;
-import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
@@ -34,9 +33,9 @@ public class MainActivity extends AppCompatActivity {
     public void setStartPage() {
         CookieManager cookieManager = CookieManager.getInstance();
 
-        String cookiesString = cookieManager.getCookie(MY_URL);
-
-        if (cookiesString!=null && cookiesString.contains("webapp=off")){
+        String cookiesString = cookieManager.getCookie("https://www.wasgehtapp.de/");
+//        Log.d("Wasgehtapp", "Cookies: " + cookiesString);
+        if (cookiesString != null && cookiesString.contains("webapp=off")) {
             Log.d("Wasgehtapp", "Old Design");
             MY_URL = "https://www.wasgehtapp.de/";
         }
@@ -90,12 +89,8 @@ public class MainActivity extends AppCompatActivity {
                     new AlertDialog.Builder(this)
                             .setTitle("Standortbestimmung in WasGehtAPP")
                             .setMessage(R.string.geo_location_text)
-                            .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
-                                public void onClick(DialogInterface dialog, int which) {
-                                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
-                                            MY_PERMISSIONS_ACCESS_FINE_LOCATION);
-                                }
-                            })
+                            .setPositiveButton(android.R.string.ok, (dialog, which) -> ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                                    MY_PERMISSIONS_ACCESS_FINE_LOCATION))
                             .setIcon(android.R.drawable.ic_dialog_alert)
                             .show();
                 } else {
@@ -144,20 +139,15 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onRequestPermissionsResult(int requestCode,
-                                           String[] permissions, int[] grantResults) {
+                                           @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode,permissions,grantResults);
-        switch (requestCode) {
-            case MY_PERMISSIONS_ACCESS_FINE_LOCATION: {
-                // If request is cancelled, the result arrays are empty.
-                if (grantResults.length > 0
-                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                } else {
-                }
-                mWebView.loadUrl(MY_URL);
+        if (requestCode == MY_PERMISSIONS_ACCESS_FINE_LOCATION) {
+            // If request is cancelled, the result arrays are empty.
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            } else {
             }
-
-            // other 'case' lines to check for other
-            // permissions this app might request
+            mWebView.loadUrl(MY_URL);
         }
     }
 

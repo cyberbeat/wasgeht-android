@@ -19,12 +19,12 @@ repositories {
 
 android {
     namespace 'de.cyberit.wasgeht'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         minSdkVersion 21
-        targetSdk 35
-        versionCode 16
-        versionName '1.15'
+        targetSdk 36
+        versionCode 17
+        versionName '1.16'
     }
     productFlavors {
     }
@@ -35,5 +35,5 @@ android {
 dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.appcompat:appcompat:1.7.1'
-    implementation 'androidx.annotation:annotation:1.9.1'
+    implementation 'androidx.annotation:annotation:1.10.0'
 }

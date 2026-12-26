@@ -30,6 +30,8 @@ public class MainActivity extends AppCompatActivity {
 
     private String MY_URL = "https://www.wasgehtapp.de/webapp/";
 
+    private String myUrl;
+
     public void setStartPage() {
         CookieManager cookieManager = CookieManager.getInstance();
 
@@ -48,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setStartPage();
 
-        String myUrl = MY_URL;
+        myUrl = MY_URL;
         Intent intent = getIntent();
         if (intent != null) {
             Uri data = intent.getData();
@@ -118,6 +120,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         mWebView.onPause();
+        CookieManager.getInstance().flush();
     }
 
     @Override
@@ -147,7 +150,7 @@ public class MainActivity extends AppCompatActivity {
                     && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             } else {
             }
-            mWebView.loadUrl(MY_URL);
+            mWebView.loadUrl(myUrl);
         }
     }
 

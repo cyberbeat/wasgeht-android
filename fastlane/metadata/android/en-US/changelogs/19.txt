@@ -1,0 +1,1 @@
+Fix Status erhalten (z.B. alte/neue Ansicht) bei Force-Stop, Intent-Urls
